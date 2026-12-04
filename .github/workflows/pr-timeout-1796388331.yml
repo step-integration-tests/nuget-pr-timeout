@@ -1,0 +1,15 @@
+name: PR timeout integration test
+
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  echo-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print the title
+        run: echo "${{ github.event.pull_request.title }}"
